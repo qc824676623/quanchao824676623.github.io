@@ -1,17 +1,17 @@
-<html>
+ï»¿<html>
 <head>
-  <div>ÒÔTable¸ñÊ½µ¼ÎªxlsÎÄ¼ş
-  <button onclick='TableToExcel()'>µ¼³ö</button></div>
-  <div>µ¼³öCSVÎÄ¼ş
-  <button onclick='toCSV()'>µ¼³ö</button></div>
-  <div>´óÁ¿Êı¾İµ¼³öCSV
-  <button onclick='toLargerCSV()'>µ¼³ö</button></div>
+  <div>ä»¥Tableæ ¼å¼å¯¼ä¸ºxlsæ–‡ä»¶
+  <button onclick='TableToExcel()'>å¯¼å‡º</button></div>
+  <div>å¯¼å‡ºCSVæ–‡ä»¶
+  <button onclick='toCSV()'>å¯¼å‡º</button></div>
+  <div>å¤§é‡æ•°æ®å¯¼å‡ºCSV
+  <button onclick='toLargerCSV()'>å¯¼å‡º</button></div>
 </head>
 <body>
   <script>     
-	//ÒÔTable¸ñÊ½µ¼ÎªxlsÎÄ¼ş
+	//ä»¥Tableæ ¼å¼å¯¼ä¸ºxlsæ–‡ä»¶
     function TableToExcel(){
-      //Òªµ¼³öµÄjsonÊı¾İ
+      //è¦å¯¼å‡ºçš„jsonæ•°æ®
       var jsonData = [
         {
           name:'001',
@@ -30,30 +30,30 @@
           id:'341655190105011749'
         }
       ]
-	  //µ¼³öÇ°Òª½«json×ª³Étable¸ñÊ½
-      //ÁĞ±êÌâ
+	  //å¯¼å‡ºå‰è¦å°†jsonè½¬æˆtableæ ¼å¼
+      //åˆ—æ ‡é¢˜
       var str = '<tr><td>name</td><td>id</td></tr>';
-      //¾ßÌåÊıÖµ ±éÀú
+      //å…·ä½“æ•°å€¼ éå†
       for(let i = 0;i < jsonData.length;i++){
         str += '<tr>';
         for(let item in jsonData[i]){
 			var cellvalue = jsonData[i][item];
-            //²»ÈÃ±í¸ñÏÔÊ¾¿ÆÑ§¼ÆÊı·¨»òÕßÆäËû¸ñÊ½ 
-			//·½·¨1 trÀïÃæ¼Ó style="mso-number-format:'\@';" ·½·¨2  ÊÇ¸ÄÎª = 'XXXX'¸ñÊ½  
-			//Èç¹û´¿Êı×ÖÇÒ³¬¹ı15Î»
+            //ä¸è®©è¡¨æ ¼æ˜¾ç¤ºç§‘å­¦è®¡æ•°æ³•æˆ–è€…å…¶ä»–æ ¼å¼ 
+			//æ–¹æ³•1 tré‡Œé¢åŠ  style="mso-number-format:'\@';" æ–¹æ³•2  æ˜¯æ”¹ä¸º = 'XXXX'æ ¼å¼  
+			//å¦‚æœçº¯æ•°å­—ä¸”è¶…è¿‡15ä½
 			/*var reg = /^[0-9]+.?[0-9]*$/;
 			if ((cellvalue.length>15) && (reg.test(cellvalue))){
 				//cellvalue = '="' + cellvalue + '"';
 			}*/
-			//´Ë´¦ÓÃ`È¡´ú'£¬¾ßÌåÓÃ·¨ËÑË÷Ä£°å×Ö·û´® ES6ÌØĞÔ
+			//æ­¤å¤„ç”¨`å–ä»£'ï¼Œå…·ä½“ç”¨æ³•æœç´¢æ¨¡æ¿å­—ç¬¦ä¸² ES6ç‰¹æ€§
             str+=`<td style="mso-number-format:'\@';">${cellvalue}</td>`;  
 			// str+=`<td>${cellvalue}</td>`;  
         }
         str+='</tr>';		
       }	  	  
-      var worksheet = 'µ¼³ö½á¹û'
+      var worksheet = 'å¯¼å‡ºç»“æœ'
       var uri = 'data:application/vnd.ms-excel;base64,';
-      //ÏÂÔØµÄ±í¸ñÄ£°åÊı¾İ
+      //ä¸‹è½½çš„è¡¨æ ¼æ¨¡æ¿æ•°æ®
       var template = `<html xmlns:o="urn:schemas-microsoft-com:office:office" 
       xmlns:x="urn:schemas-microsoft-com:office:excel" 
       xmlns="http://www.w3.org/TR/REC-html40">
@@ -62,14 +62,14 @@
         <x:WorksheetOptions><x:DisplayGridlines/></x:WorksheetOptions></x:ExcelWorksheet>
         </x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-->
         </head><body><table>${str}</table></body></html>`;
-      //ÏÂÔØÄ£°å
+      //ä¸‹è½½æ¨¡æ¿
 	  function base64 (s) { return window.btoa(unescape(encodeURIComponent(s)))}
       window.location.href = uri + base64(template);
     }
     
 	
 	function toCSV(){
-		//Òªµ¼³öµÄjsonÊı¾İ
+		//è¦å¯¼å‡ºçš„jsonæ•°æ®
       var jsonData = [
         {
           name:'001',
@@ -88,15 +88,15 @@
           id:'341655190105011749'
         }
       ]
-	  //µ¼³öÇ°Òª½«json×ª³Étable¸ñÊ½
-      //ÁĞ±êÌâ
+	  //å¯¼å‡ºå‰è¦å°†jsonè½¬æˆtableæ ¼å¼
+      //åˆ—æ ‡é¢˜
       var str = 'name,id\n';
-      //¾ßÌåÊıÖµ ±éÀú
+      //å…·ä½“æ•°å€¼ éå†
       for(let i = 0 ; i < jsonData.length ; i++ ){
         for(let item in jsonData[i]){
 			
-            //Ôö¼Ó\tÎªÁË²»ÈÃ±í¸ñÏÔÊ¾¿ÆÑ§¼ÆÊı·¨»òÕßÆäËû¸ñÊ½
-			//´Ë´¦ÓÃ`È¡´ú'£¬¾ßÌåÓÃ·¨ËÑË÷Ä£°å×Ö·û´® ES6ÌØĞÔ
+            //å¢åŠ \tä¸ºäº†ä¸è®©è¡¨æ ¼æ˜¾ç¤ºç§‘å­¦è®¡æ•°æ³•æˆ–è€…å…¶ä»–æ ¼å¼
+			//æ­¤å¤„ç”¨`å–ä»£'ï¼Œå…·ä½“ç”¨æ³•æœç´¢æ¨¡æ¿å­—ç¬¦ä¸² ES6ç‰¹æ€§
             str+=`${jsonData[i][item] + '\t,'}`;     
         }
         str+='\n';		
@@ -104,28 +104,28 @@
 		let uri = 'data:text/csv;charset=utf-8,\ufeff' + encodeURIComponent(str);
 		var link = document.createElement("a");
 		link.href = uri;
-		link.download =  "µ¼³ö.csv";
+		link.download =  "å¯¼å‡º.csv";
 		document.body.appendChild(link);
 		link.click();
 		document.body.removeChild(link);
 	}
-	//Ö§³Ö´óÅúÁ¿Êı¾İµ¼³ö£¬Ä¿Ç°²âÊÔ15ÍòĞĞ 30ÁĞÍ¨¹ı£¬µ¼³öÊ±¼äÔ¼Îª6Ãë
+	//æ”¯æŒå¤§æ‰¹é‡æ•°æ®å¯¼å‡ºï¼Œç›®å‰æµ‹è¯•15ä¸‡è¡Œ 30åˆ—é€šè¿‡ï¼Œå¯¼å‡ºæ—¶é—´çº¦ä¸º6ç§’
 	function toLargerCSV(){
-	//CSV¸ñÊ½¿ÉÒÔ×Ô¼ºÉè¶¨£¬ÊÊÓÃMySQLµ¼Èë»òÕßexcel´ò¿ª¡£
-	//ÓÉÓÚExcelµ¥Ôª¸ñ¶ÔÓÚÊı×ÖÖ»Ö§³Ö15Î»£¬ÇÒÊ×Î»Îª0»áÉáÆú ½¨ÒéÓÃ =¡°ÊıÖµ¡± 
+	//CSVæ ¼å¼å¯ä»¥è‡ªå·±è®¾å®šï¼Œé€‚ç”¨MySQLå¯¼å…¥æˆ–è€…excelæ‰“å¼€ã€‚
+	//ç”±äºExcelå•å…ƒæ ¼å¯¹äºæ•°å­—åªæ”¯æŒ15ä½ï¼Œä¸”é¦–ä½ä¸º0ä¼šèˆå¼ƒ å»ºè®®ç”¨ =â€œæ•°å€¼â€ 
 	
-		var str = 'ĞĞºÅ,ÄÚÈİ,ÌâÄ¿,±êÌâ\n';
+		var str = 'è¡Œå·,å†…å®¹,é¢˜ç›®,æ ‡é¢˜\n';
 		
 		for(let i=0;i<100000;i++){
-			str += i.toString()+',1234567890123456789\t,ÕÅÈıÀîËÄÍõÎåÕÔÁù,bbbb,\n'
+			str += i.toString()+',1234567890123456789\t,å¼ ä¸‰æå››ç‹äº”èµµå…­,bbbb,\n'
 		}
 		var blob = new Blob([str], {type: "text/plain;charset=utf-8"});  	
-		//½â¾öÖĞÎÄÂÒÂëÎÊÌâ
+		//è§£å†³ä¸­æ–‡ä¹±ç é—®é¢˜
 		blob =  new Blob([String.fromCharCode(0xFEFF), blob], {type: blob.type});  
 		object_url = window.URL.createObjectURL(blob); 
 		var link = document.createElement("a");
 		link.href = object_url;
-		link.download =  "µ¼³ö.csv";
+		link.download =  "å¯¼å‡º.csv";
 		document.body.appendChild(link);
 		link.click();
 		document.body.removeChild(link);		             
@@ -134,6 +134,6 @@
 </script>
 </body>
 </html>
-¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª¡ª
-°æÈ¨ÉùÃ÷£º±¾ÎÄÎªCSDN²©Ö÷¡¸æêÉ½´óôÕ×Ó¡¹µÄÔ­´´ÎÄÕÂ£¬×ñÑ­ CC 4.0 BY-SA °æÈ¨Ğ­Òé£¬×ªÔØÇë¸½ÉÏÔ­ÎÄ³ö´¦Á´½Ó¼°±¾ÉùÃ÷¡£
-Ô­ÎÄÁ´½Ó£ºhttps://blog.csdn.net/ArchBaal/article/details/83662947
+â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”â€”
+ç‰ˆæƒå£°æ˜ï¼šæœ¬æ–‡ä¸ºCSDNåšä¸»ã€ŒéªŠå±±å¤§ç²½å­ã€çš„åŸåˆ›æ–‡ç« ï¼Œéµå¾ª CC 4.0 BY-SA ç‰ˆæƒåè®®ï¼Œè½¬è½½è¯·é™„ä¸ŠåŸæ–‡å‡ºå¤„é“¾æ¥åŠæœ¬å£°æ˜ã€‚
+åŸæ–‡é“¾æ¥ï¼šhttps://blog.csdn.net/ArchBaal/article/details/83662947
