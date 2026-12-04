@@ -27,8 +27,8 @@ the whole Milky Way, zooming from 100 km out to 100,000 light-years.
 
 | 入口 Entry | 链接 Link |
 | :--- | :--- |
-| 🎬 **第二部 · Beyond the Wandering Earth** | <https://qc824676623.github.io/earth-migration/beyond.html> |
-| 🌍 **第一部 · The Earth Migration Project** | <https://qc824676623.github.io/earth-migration/> |
+| 🎬 **第二部 · Beyond the Wandering Earth** | <https://qc824676623.github.io/quanchao824676623.github.io/earth-migration/beyond.html> |
+| 🌍 **第一部 · The Earth Migration Project** | <https://qc824676623.github.io/quanchao824676623.github.io/earth-migration/> |
 | ☁️ **备用镜像（Trae 云托管）** | <https://qcccc.traesite.cn/beyond.html> |
 
 点击 Begin the voyage 即可播放约 2½ 分钟的影片；滚轮穿越时间、拖拽环视、F 键自由相机。
